@@ -1,65 +1,113 @@
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+/* HEADER GENERAL */
+header {
+  grid-area: header;
+  background: #aca7a7;
+  color: #B88D50;
+}
 
-    body {
-      font-family: Arial, Helvetica, sans-serif;
-      line-height: 1.6;
-      background: #f8f9fa;
-      color: #333;
-    }
+/* Fila superior */
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+}
 
-    /* Contenedor principal */
-    .container {
-      width: 100%;
-      max-width: 1900px;
-      margin: auto;
-      display: grid;
-      grid-template-areas:
-        "header header"
-        "main aside"
-        "footer footer";
-      grid-template-columns: 3fr 1fr;
-      gap: 0px;
-    }
+/* Logo */
+.logo img {
+  height: 60px; 
+  width: auto;
+  display: block;
+}
 
-    /* Encabezado */
-    header {
-      grid-area: header;
-      background: #aca7a7;
-      color: #ffe606;
-      padding: 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-radius: 10px;
-    }
+/* Buscador */
+.search-box {
+  display: flex;
+  gap: 5px;
+}
 
-    header img {
-      font-size: 100px;
+.search-box input {
+  padding: 20px 40px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  width: 950px;   /* ancho fijo */
+}
 
-    }
+.search-box button {
+  padding: 10px 14px;
+  border: none;
+  background: black;
+  color: white;
+  cursor: pointer;
+  border-radius: 5px;
+}
 
+/* Acciones (Reservar + Redes) */
+.acciones {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  align-items: center;
+}
 
-    nav ul {
-      list-style: none;
-      display: flex;
-      gap: 15px;
-    }
+.btn-reserva {
+  background: #000000;
+  color: #fff;
+  padding: 8px 20px;
+  border-radius: 20px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
 
-    nav ul li a {
-      color: #000000;
-      text-decoration: none;
-      font-weight: bold;
-      transition: 0.3s;
-    }
+.btn-reserva:hover {
+  background: #B88D50;
+  color: #000;
+}
 
-    nav ul li a:hover {
-      text-decoration: underline;
-      color: #ffd700;
-    }
+.sociales {
+  display: flex;
+  gap: 8px;
+}
+
+.sociales img {
+  width: 50px;
+  height: 50px;
+  filter: grayscale(100%);
+  transition: 0.3s;
+}
+
+.sociales img:hover {
+  filter: grayscale(0%);
+}
+
+/* Fila inferior (menú) */
+.bottom-bar {
+  background: #918b8b;
+  padding: 10px 0;
+}
+
+.bottom-bar ul {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.bottom-bar a {
+  text-decoration: none;
+  color: black;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.bottom-bar a:hover {
+  color: #B88D50;
+  text-decoration: underline;
+}
 
     /* Contenido principal */
     main {
@@ -106,7 +154,7 @@
 
     /* Portada estilo hero */
     #portada {
-      background: url('https://picsum.photos/1200/400?hotel') no-repeat center/cover;
+      background: url('#') no-repeat center/cover;
       color: #fff;
       text-align: center;
       padding: 80px 20px;
@@ -150,4 +198,68 @@
   height: 60px;   /* ajusta tamaño (puedes bajar a 50px si quieres más pequeño) */
   width: auto;
   display: block;
+}
+/* 📱 Celulares (pantallas pequeñas, hasta 600px) */
+@media (max-width: 600px) {
+  .container {
+    flex-direction: column;   /* sidebar abajo */
+    padding: 10px;
+  }
+
+  .sidebar {
+    width: 100%;             /* que ocupe todo */
+    order: 2;                /* baja el sidebar */
+  }
+
+  .main-content {
+    width: 100%;             /* contenido ocupa todo */
+  }
+
+  .search-box {
+    width: 100%;
+    max-width: none;          /* buscador ancho completo */
+  }
+
+  .search-box input {
+    width: 100%;
+  }
+}
+
+/* 📲 Tablets (entre 601px y 1024px) */
+@media (min-width: 601px) and (max-width: 1024px) {
+  .container {
+    flex-direction: row;      /* sidebar y contenido lado a lado */
+  }
+
+  .sidebar {
+    width: 30%;              /* sidebar ocupa menos espacio */
+  }
+
+  .main-content {
+    width: 70%;
+  }
+
+  .search-box {
+    max-width: 300px;        /* buscador medianito */
+  }
+}
+
+/* 💻 PCs grandes (más de 1024px) */
+@media (min-width: 1025px) {
+  .container {
+    max-width: 1200px;        /* contenido centrado */
+    margin: auto;
+  }
+
+  .sidebar {
+    width: 25%;
+  }
+
+  .main-content {
+    width: 75%;
+  }
+
+  .search-box {
+    max-width: 400px;        /* buscador grande */
+  }
 }
